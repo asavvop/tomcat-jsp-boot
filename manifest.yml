@@ -1,9 +1,11 @@
 ---
 applications:
-- name: helloworldboot
+- name: helloworlddb
   path: target/helloworld-bootify.war
   buildpacks:
-  - https://github.com/cloudfoundry/java-buildpack#v4.77
+  - https://github.com/cloudfoundry/java-buildpack#v4.77.0
   env:
+    SPRING_PROFILES_ACTIVE: cloud
     JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 17.+ } }'
-    JBP_CONFIG_TOMCAT: '{ version: 10.1.+ }'
+    JBP_CONFIG_TOMCAT: '{ tomcat: { version: 10.1.+ }}'
+    JBP_CONFIG_SPRING_AUTO_RECONFIGURATION: '{enabled: false}'

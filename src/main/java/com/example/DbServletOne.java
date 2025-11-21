@@ -39,7 +39,7 @@ public class DbServletOne extends HttpServlet {
 		try {
 			con = ds.getConnection();
 			stmt = con.createStatement();
-			rs = stmt.executeQuery("select id, name, description from test_table");
+			rs = stmt.executeQuery("select id, name, description from test");
 			while (rs.next()) {
 				out.println("From Hikary: Id = " + rs.getInt("id") + ", Name = " + rs.getString("name") + ", Description = "
 						+ rs.getString("description"));

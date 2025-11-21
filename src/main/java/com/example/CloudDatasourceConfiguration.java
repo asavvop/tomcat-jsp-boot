@@ -6,19 +6,21 @@ import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
 @Configuration
-public class PositDatasourceConfiguration {
+@Profile("cloud")
+public class CloudDatasourceConfiguration {
 
     @Bean
-    @ConfigurationProperties("spring.datasource.posit")
-    public DataSourceProperties positDataSourceProperties() {
+    @ConfigurationProperties("spring.datasource.pecam")
+    public DataSourceProperties pecamDataSourceProperties() {
         return new DataSourceProperties();
     }
 
     @Bean
-    public DataSource positDataSource() {
-        return positDataSourceProperties()
+    public DataSource pecamDataSource() {
+        return pecamDataSourceProperties()
                 .initializeDataSourceBuilder()
                 .build();
     }

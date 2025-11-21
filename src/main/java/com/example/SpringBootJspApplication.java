@@ -40,12 +40,5 @@ public class SpringBootJspApplication extends SpringBootServletInitializer {
         return registration;
     }
 
-       //configure the route of the servlet
-    @Bean
-    public ServletRegistrationBean<DbServletTwo> myDbTwoServletRegistration(DbServletTwo servlet) {
-        ServletRegistrationBean<DbServletTwo> registration = new ServletRegistrationBean<>(servlet,
-                "/api/dbservlet2/*");
-        registration.setLoadOnStartup(1);
-        return registration;
-    }
+   
 }
